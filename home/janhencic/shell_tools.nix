@@ -31,10 +31,6 @@ in with pkgs; [
 
   pkgs-unstable.skaffold
   pkgs-unstable.kubernetes-helm
-  # pkgs-unstable.minikube
-  # pkgs-unstable.kubectl
-
-  # pkgs-unstable.nodejs
   pkgs-unstable.typescript
 
   pkgs-unstable.postgresql_jit
@@ -45,4 +41,5 @@ in with pkgs; [
   pkgs-unstable.acpi
   pkgs-unstable.fish-lsp
   pkgs.tvbeat-ssh
+  pkgs-unstable.codex
 ]

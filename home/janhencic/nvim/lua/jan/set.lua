@@ -11,7 +11,7 @@ M.set = function()
   vim.o.autochdir = true
   vim.o.expandtab = true
   -- Folding with the use of treesitter
-  vim.o.foldexpr = 'nvim_treesitter#foldexpr()'
+  vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
   -- Start with all folds open
   vim.o.foldlevelstart = 99
   vim.o.foldmethod = 'expr'

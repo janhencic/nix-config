@@ -1,14 +1,35 @@
-{ pkgs, inputs, pkgs-unstable, config, ... }:
+{ pkgs, inputs, pkgs-unstable, config, lib, tvbeat-ssh, ... }:
 
 {
   imports = [
     inputs.home-manager.nixosModules.home-manager
     ./hardware-configuration.nix
     ../common.nix
-    (import ./users/janhencic { inherit pkgs config inputs pkgs-unstable; })
+    (import ./users/janhencic { inherit pkgs config inputs pkgs-unstable tvbeat-ssh; })
   ];
 
   networking.hostName = "pc";
+
+  boot.loader = {
+    systemd-boot.enable = lib.mkForce false;
+    grub = {
+      enable = true;
+      efiSupport = true;
+      device = "nodev";
+      extraEntries = ''
+        menuentry "Windows Boot Manager" {
+          insmod part_gpt
+          insmod fat
+          search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
+          chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+        }
+      '';
+    };
+  };
+
+  nixpkgs.overlays = [
+    tvbeat-ssh.overlays.default
+  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

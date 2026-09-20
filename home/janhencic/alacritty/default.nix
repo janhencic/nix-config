@@ -13,7 +13,7 @@
         dynamic_padding = true;
       };
       font = {
-        size = 12;
+        size = 14;
         normal = {
           family = "FiraCode Nerd Font Mono";
           style = "Regular";

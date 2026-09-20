@@ -11,7 +11,7 @@
     };
     nil.url = "github:oxalica/nil";
     nix-index-database.url = "github:nix-community/nix-index-database";
-    tvbeat-ssh.url = "github:janhencic/tvbeat-ssh";
+    tvbeat-ssh.url = "github:tvbeat/tvbeat-ssh";
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nil, nix-index-database, tvbeat-ssh }@inputs:
