@@ -31,6 +31,7 @@ let
     render-markdown-nvim
     vim-table-mode
     nvim-ufo
+    promise-async
     # Postman alternative
     # rest-nvim
     # Better tabs
