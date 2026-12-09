@@ -96,7 +96,7 @@
     NIXOS_OZONE_WL = "1";
   };
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
 
   hardware.bluetooth.enable = true;
 
