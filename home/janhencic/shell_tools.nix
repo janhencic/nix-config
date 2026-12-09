@@ -42,4 +42,6 @@ in with pkgs; [
   pkgs-unstable.fish-lsp
   pkgs.tvbeat-ssh
   pkgs-unstable.codex
+  pkgs-unstable.claude-code
+  pkgs-unstable.quickemu
 ]
