@@ -1,17 +1,32 @@
-{ pkgs, inputs, pkgs-unstable, config, lib, tvbeat-ssh, ... }:
-
 {
   imports = [
-    inputs.home-manager.nixosModules.home-manager
     ./hardware-configuration.nix
-    ../common.nix
-    (import ./users/janhencic { inherit pkgs config inputs pkgs-unstable tvbeat-ssh; })
+    ../../nixos/base.nix
+    ../../nixos/desktop.nix
+    ../../nixos/docker.nix
+    ../../nixos/nvidia.nix
+    ../../nixos/user.nix
+    ../../nixos/zsa-keyboard.nix
   ];
 
   networking.hostName = "pc";
 
+  home-manager.users.janhencic = {
+    imports = [ ../../home/profiles/hyprland.nix ];
+
+    # See https://wiki.hyprland.org/Configuring/Monitors/
+    wayland.windowManager.hyprland.settings.monitor = [
+      "DP-3,5120x2160@165,auto,1.33,bitdepth,10"
+      "DP-4,5120x2160@165,auto,1.33,bitdepth,10"
+    ];
+  };
+
+  # GRUB instead of systemd-boot, to have Windows in the boot menu. On this
+  # disk Windows keeps its boot manager on an EFI partition of its own, and
+  # systemd-boot only offers what is on the partition it started from. GRUB
+  # searches every partition for it.
   boot.loader = {
-    systemd-boot.enable = lib.mkForce false;
+    systemd-boot.enable = false;
     grub = {
       enable = true;
       efiSupport = true;
@@ -26,10 +41,6 @@
       '';
     };
   };
-
-  nixpkgs.overlays = [
-    tvbeat-ssh.overlays.default
-  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
